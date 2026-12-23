@@ -1,42 +1,44 @@
 [![Freon · Java / Linux / Security](./freon.png)](https://1ov3.me/)
 
-我是 **Freon**，软件工程（安全软件方向）在读。最近在用 Java 写服务端，也在用三台 openEuler 虚拟机搭建网站，练习部署和故障排查。
+**Freon · 软件工程（安全软件方向）在读**
 
-[个人小站](https://1ov3.me/) · [算法题解](https://1ov3.me/solutions/) · [旅行影像](https://1ov3.me/posts/)
+关注 Java 后端开发与应用安全。近期的工程实践集中在并发请求下的数据一致性、网络中断后的状态恢复，以及权限变更后的会话管理。
 
-## 公开项目
+[个人网站](https://1ov3.me/)　·　[算法题解](https://1ov3.me/solutions/)　·　[摄影记录](https://1ov3.me/posts/)
 
-### [ExamFlow](https://github.com/Freon793/ExamFlow) · 局域网考试系统
+## [ExamFlow](https://github.com/Freon793/ExamFlow)　局域网考试与题库系统
 
-两台客户端同时提交同一个激活码，怎样保证只有一次成功？服务端先校验学生信息，再用一条带条件的 SQL 更新账号状态并清空激活码。只有更新了恰好一行，客户端才会收到成功响应。
+`Java 17`　`TCP Socket`　`JDBC`　`MySQL 8`　`JUnit 5`
 
-这是我的 Java 课程设计。目前完成了账号管理和 TCP 通信，组卷与答题还在计划中。
+在这项 Java 课程设计中，我负责系统架构设计与核心模块开发。系统将通信协议、客户端和服务端拆分为三个 Maven 模块，覆盖教师组卷、学生作答、收卷判分和成绩复核。
 
-[Java 账号服务](https://github.com/Freon793/ExamFlow/blob/8697199ac8357ce08a1b8672c67789c5f6f676d7/exam-server/src/main/java/examflow/server/service/AccountService.java#L62-L75) · [MyBatis 条件更新](https://github.com/Freon793/ExamFlow/blob/8697199ac8357ce08a1b8672c67789c5f6f676d7/exam-server/src/main/resources/examflow/server/dao/AccountMapper.xml#L28-L33)
+- **[多约束组卷](https://github.com/Freon793/ExamFlow/blob/main/exam-server/src/main/java/examflow/server/service/RandomPaperGenerator.java)**　优先为题源较少的知识点分配题位。启用难度分布、章节占比等优化目标后，生成 5 份候选卷，推荐得分最高的一份并展示各项偏差。
+- **[断线续考](https://github.com/Freon793/ExamFlow/blob/main/exam-client/src/main/java/examflow/client/view/AnswerView.java)**　客户端在本地暂存答案，断网期间仍可作答。重新登录后仅补传较新版本，避免迟到的更新覆盖最新答案。
+- **[交卷幂等性](https://github.com/Freon793/ExamFlow/blob/main/exam-server/src/main/java/examflow/server/service/SubmissionService.java)**　主动交卷和定时收卷按相同顺序加锁，在同一事务内写入得分与提交状态。两者同时触发时只判分一次，重复请求返回原回执。
 
-### [moonopt](https://github.com/Freon793/moonopt) · MoonBit 线性与整数规划求解器
+[演示题库与运行说明 →](https://github.com/Freon793/ExamFlow/blob/main/demo/README.md)
 
-运价变了，原来的运输路线还划算吗？在[两家工厂、两个客户的示例](https://github.com/Freon793/moonopt/blob/main/examples/scenarios/README.md)里，按新运价走原路线要花 20，重新分配运量后只要 18。示例里有模型、运行命令和预期结果。
+## 其他公开项目
 
-### [AutoTyper](https://github.com/Freon793/AutoTyper) · Windows 文本输入工具
+**[moonopt](https://github.com/Freon793/moonopt)　·　MoonBit 线性与整数规划求解器**
 
-我和朋友偶尔需要在不支持粘贴的输入框里录入长文本。我提出了逐字输入的需求，用 AI 生成了主要代码。当前版本用 Rust 实现。[使用手册](https://github.com/Freon793/AutoTyper/blob/main/docs/USAGE.md)
+支持 MPS / LP 模型与求解结果的独立校验。[运输示例](https://github.com/Freon793/moonopt/blob/main/examples/scenarios/README.md)对比了运价调整后的两种方案。在同一组新运价下，重新分配运量将运输成本从 20 降至 18。
 
-### [word-frequency-search](https://github.com/Freon793/word-frequency-search) · C++ 英文词频统计与检索
+**[AutoTyper](https://github.com/Freon793/AutoTyper)　·　Rust / Windows 文本输入工具**
 
-同样从头查找，为什么顺序表比较了 391 次，链表却用了 566 次？在这份 49 词的样例里，最常见的 `the` 很早就出现了。顺序表把新词追加到末尾，`the` 一直靠前。链表把新词插到表头，`the` 就越来越靠后。
+针对部分输入框无法粘贴长文本的限制，我提出可调速的逐字符录入方案，主要代码由 AI 生成。[使用手册](https://github.com/Freon793/AutoTyper/blob/main/docs/USAGE.md)提供图形界面和命令行操作示例。
 
-这份数据结构课设用 6 种策略统计同一段英文，得到的词频表完全一致。[查看实测对比](https://github.com/Freon793/word-frequency-search#六种策略的实测结果) · [自动化测试](https://github.com/Freon793/word-frequency-search/blob/main/tests/check.py)
+**[word-frequency-search](https://github.com/Freon793/word-frequency-search)　·　C++ 英文词频统计与检索**
 
-## 最近在学
+对比 6 种检索策略的建表成本。相同样例下，顺序表和单链表分别比较了 391 次和 566 次，差异来自新词插入位置与词频分布。[实测分析](https://github.com/Freon793/word-frequency-search#六种策略的实测结果) · [自动化测试](https://github.com/Freon793/word-frequency-search/blob/main/tests/check.py)
 
-- **MailVela** · 用 Spring Boot 重构外贸函电平台的账号模块。管理员被降权后，下一次请求就会重新校验权限。已通过 8 项异常处理测试和 5 项 MySQL 数据访问测试。
-- **Sentinel** · 为管理、Web 和数据库分别搭建了独立节点。已验证重启后的网络连通性和节点时钟同步，正在配置 MySQL。
+## 在研项目
+
+- **MailVela · Java 后端**　使用 Spring Boot 与 MyBatis 重构员工账号模块。管理请求按用户 ID 重新核验权限，确保账号降权后，原会话无法继续执行管理操作。
+- **Sentinel · Linux 运维**　在 openEuler 上搭建管理、Web 和数据库三个节点，完成网络连通性与时钟同步验证，正在部署网站及其数据库。
 
 ## 算法笔记
 
-我先写出解题思路和代码，再用 AI 协助整理成文章。
+根据个人解题思路与代码撰写，由 AI 辅助整理。
 
-- [归并排序为什么可以一次数出一批逆序对？](https://1ov3.me/solutions/p1774/) · P1774
-- [最少插入多少个字符才能得到回文串？](https://1ov3.me/solutions/p1435/) · P1435
-- [分组背包的三层循环，换个顺序会怎样？](https://1ov3.me/solutions/p1757/) · P1757
+[归并排序与逆序对](https://1ov3.me/solutions/p1774/)　·　[回文串与区间动态规划](https://1ov3.me/solutions/p1435/)　·　[分组背包的状态转移](https://1ov3.me/solutions/p1757/)
