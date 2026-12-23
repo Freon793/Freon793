@@ -22,6 +22,12 @@
 
 我和朋友偶尔需要在不支持粘贴的输入框里录入长文本。我提出了逐字输入的需求，用 AI 生成了主要代码。当前版本用 Rust 实现。[使用手册](https://github.com/Freon793/AutoTyper/blob/main/docs/USAGE.md)
 
+### [word-frequency-search](https://github.com/Freon793/word-frequency-search) · C++ 英文词频统计与检索
+
+同样从头查找，为什么顺序表比较了 391 次，链表却用了 566 次？在这份 49 词的样例里，最常见的 `the` 很早就出现了。顺序表把新词追加到末尾，`the` 一直靠前。链表把新词插到表头，`the` 就越来越靠后。
+
+这份数据结构课设用 6 种策略统计同一段英文，得到的词频表完全一致。[查看实测对比](https://github.com/Freon793/word-frequency-search#六种策略的实测结果) · [自动化测试](https://github.com/Freon793/word-frequency-search/blob/main/tests/check.py)
+
 ## 最近在学
 
 - **MailVela** · 用 Spring Boot 重构外贸函电平台的账号模块。管理员被降权后，下一次请求就会重新校验权限。已通过 8 项异常处理测试和 5 项 MySQL 数据访问测试。
